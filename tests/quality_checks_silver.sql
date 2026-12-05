@@ -108,7 +108,7 @@ FROM silver.erp_cust_az12
 =====================================================================================
 Checking 'silver.erp_loc_a101'
 =====================================================================================
-------Data standardization 
+------Data standardization and Consistency
 SELECT DISTINCT cntry
 FROM silver.erp_loc_a101
 ORDER BY cntry
@@ -120,5 +120,9 @@ Checking 'silver.erp_px_cat_g1v2'
 SELECT cat
 FROM silver.erp_px_cat_g1v2
 WHERE cat != TRIM(cat) OR subcat != TRIM(subcat) OR maintenance != TRIM(maintenance)
+
+-----Data standardization and Consistency
+SELECT DISTINCT cat
+FROM silver.erp_px_cat_g1v2
 
 
