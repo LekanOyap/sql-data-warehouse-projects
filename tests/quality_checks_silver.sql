@@ -11,14 +11,14 @@ Script Purpose:
   -Invalid date ranges and orders
   -Data consistency between related fields
 
-Usage Notes:
+Usage Notes:cst_lastname
   -Run these checks after data loading silver layer
   -Investigate and resolve and discrepancies found during checks
 ============================================================================================
 */
 
 ==========================================================================
-Checking silver.crm_cust_info
+Checking 'silver.crm_cust_info'
 =========================================================================
 --------Check for NULL or Duplicates in primary key
 SELECT 
@@ -28,5 +28,40 @@ FROM silver.crm_cust_info
 GROUP BY cst_id
 HAVING COUNT(*) > 1 OR cst_id IS NULL;
 
+-----Check for unwanted spaces
+SELECT cst_lastname
+FROM silver.crm_cust_info
+WHERE cst_lastname != TRIM(cst_lastname)
 
+-----Data standardization and consistency
+SELECT DISTINCT cst_gndr
+FROM silver.crm_cust_info
 
+=========================================================================
+Checking 'silver.crm_prd_info'
+=========================================================================
+-----Check for unwanted spaces
+  SELECT 
+  prd_id,
+  COUNT(*),
+FROM silver.crm_prd_info
+GROUP BY prd_id
+HAVING COUNT(*) > 1 OR prd_id IS NULL;
+
+-----Check for unwanted spaces
+SELECT prd_num
+FROM silver.crm_prd_info
+WHERE prd_num != TRIM(prd_num)
+
+-----Check for NULL or Negative numbers
+SELECT prd_cost
+FROM silver.crm_prd_info
+WHERE prd_cost > 0 OR prd_cost IS NULL
+
+-----Data standardization and consistency
+SELECT DISTINCT prd_line
+FROM silver.crm_prd_info
+
+-----Check for Invalid date Orders
+SELECT *
+FROM silver.crm_prd_info
