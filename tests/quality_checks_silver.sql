@@ -95,6 +95,13 @@ ORDER BY sls_sale,  sls_quantity,  sls_price
 =====================================================================================
 Checking 'silver.erp_cust_az12'
 =====================================================================================
+-----Identify Out-of-Range Dates
+SELECT DISTINCT
+bdate
+FROM silver.erp_cust_az12
+WHERE bdate < 19240101 OR bdate > GETDATE()
+
+------Data standardization 
 
 
 
