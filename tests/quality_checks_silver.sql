@@ -65,3 +65,4 @@ FROM silver.crm_prd_info
 -----Check for Invalid date Orders
 SELECT *
 FROM silver.crm_prd_info
+WHERE prd_end_dt < prd_start_dt
