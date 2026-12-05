@@ -102,6 +102,8 @@ FROM silver.erp_cust_az12
 WHERE bdate < 19240101 OR bdate > GETDATE()
 
 ------Data standardization 
+SELECT DISTINCT gen
+FROM silver.erp_cust_az12
 
 
 
