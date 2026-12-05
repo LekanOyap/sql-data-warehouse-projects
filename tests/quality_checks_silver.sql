@@ -74,6 +74,27 @@ Checking 'silver.crm_sales_details'
 SELECT 
 NULLIF(sls_order_dt,0) sls_order_dt
 FROM silver.crm_sales_details
-WHERE sls_order_dt <= 0 OR LEN(sls_order_dt) != 8
+WHERE sls_order_dt <= 0 
+OR LEN(sls_order_dt) != 8
+OR sls_order_dt > 20500101
+OR sls_order_dt < 19000101
+
+------Check Data Consistency: Betw een Sales, Quantity and Price
+---->>Sales= Quantity *Price
+---->>Values must not be NULL,Zero or Negative
+SELECT DISTINCT
+  sls_sale,
+  sls_quantity,
+  sls_price
+FROM silver.crm_sales_details
+WHERE sls_sale != sls_quantity * sls_price
+OR sls_sale IS NULL OR sls_quantity IS NULL OR sls_price IS NULL
+OR sls_sale <=0 OR sls_quantity <=0 OR sls_price <=0
+ORDER BY sls_sale,  sls_quantity,  sls_price
+
+=====================================================================================
+Checking 'silver.erp_cust_az12'
+=====================================================================================
+
 
 
