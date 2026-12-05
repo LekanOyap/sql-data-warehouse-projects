@@ -66,3 +66,14 @@ FROM silver.crm_prd_info
 SELECT *
 FROM silver.crm_prd_info
 WHERE prd_end_dt < prd_start_dt
+
+=====================================================================================
+Checking 'silver.crm_sales_details'
+=====================================================================================
+-----Check for Invlid dates
+SELECT 
+NULLIF(sls_order_dt,0) sls_order_dt
+FROM silver.crm_sales_details
+WHERE sls_order_dt <= 0 OR LEN(sls_order_dt) != 8
+
+
