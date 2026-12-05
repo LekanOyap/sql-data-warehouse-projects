@@ -105,5 +105,13 @@ WHERE bdate < 19240101 OR bdate > GETDATE()
 SELECT DISTINCT gen
 FROM silver.erp_cust_az12
 
+=====================================================================================
+Checking 'silver.erp_loc_a101'
+=====================================================================================
+------Data standardization 
+SELECT DISTINCT cntry
+FROM silver.erp_loc_a101
+ORDER BY cntry
+
 
 
