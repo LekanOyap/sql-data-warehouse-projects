@@ -113,5 +113,12 @@ SELECT DISTINCT cntry
 FROM silver.erp_loc_a101
 ORDER BY cntry
 
+=====================================================================================
+Checking 'silver.erp_px_cat_g1v2'
+=====================================================================================
+-----Check for unwanted spaces
+SELECT cat
+FROM silver.erp_px_cat_g1v2
+WHERE cat != TRIM(cat) OR subcat != TRIM(subcat) OR maintenance != TRIM(maintenance)
 
 
